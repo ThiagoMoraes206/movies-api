@@ -14,6 +14,7 @@ public class DataContext : DbContext
         IConfigurationRoot configuration = new ConfigurationBuilder()
            .SetBasePath(AppDomain.CurrentDomain.BaseDirectory)
            .AddJsonFile("appsettings.json")
+           .AddEnvironmentVariables()
            .Build();
 
         var connectionString = configuration.GetConnectionString("DefaultConnection");
